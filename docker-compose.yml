@@ -1,0 +1,18 @@
+name: finance_app
+
+services:
+  app:
+    build: .
+    command: bash -c "bundle exec rails db:create db:migrate db:seed && bundle exec rspec"
+    depends_on:
+      - db
+    environment:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@db:5432/dina_finance_test
+
+  db:
+    image: postgres:17.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dina_finance_test

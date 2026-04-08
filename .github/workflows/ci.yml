@@ -5,40 +5,6 @@ on:
   push:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-
-    services:
-      postgres:
-        image: postgres:17.5
-        ports: ['5432:5432']
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_DB: dina_finance_test
-          POSTGRES_PASSWORD: postgres
-
-    env:
-      RAILS_ENV: test
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/dina_finance_test
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3.4.4
-          bundler-cache: true
-
-      - name: Scan for common Rails security vulnerabilities using static analysis
-        run: bundle exec brakeman
-
-      - name: Setup database
-        run: bundle exec rails db:create db:migrate db:seed
-      - name: Run tests
-        run: bundle exec rspec
-      
   lint:
     runs-on: ubuntu-latest
     env:
@@ -56,3 +22,38 @@ jobs:
       - name: Lint code for consistent style
         run: bundle exec rubocop
 
+  test:
+    runs-on: ubuntu-latest
+
+#    services:
+#      postgres:
+#        image: postgres:17.5
+#        ports: ['5432:5432']
+#        env:
+#          POSTGRES_USER: postgres
+#          POSTGRES_DB: dina_finance_test
+#          POSTGRES_PASSWORD: postgres
+
+#    env:
+#      RAILS_ENV: test
+#      DATABASE_URL: postgres://postgres:postgres@localhost:5432/dina_finance_test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4.4
+          bundler-cache: true
+
+      - name: Scan for common Rails security vulnerabilities using static analysis
+        run: bundle exec brakeman
+
+      - name: Build & run test
+        run: docker compose up --build --abort-on-container-exit
+
+      - name: Cleanup
+        if: always()
+        run: docker compose down
