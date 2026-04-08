@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby '3.4.4'
+ruby "3.4.4"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.1"
@@ -36,18 +36,18 @@ gem "image_processing", "~> 1.2"
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
-gem 'grape'
-gem 'grape_on_rails_routes'
-gem 'grape-entity'
+gem "grape"
+gem "grape_on_rails_routes"
+gem "grape-entity"
 
-gem 'jwt'
+gem "jwt"
 
-gem 'kaminari'
+gem "kaminari"
 
 gem "interactor"
 gem "redis"
-gem 'sidekiq'
-gem 'rest-client'
+gem "sidekiq"
+gem "rest-client"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -61,10 +61,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  
+
   gem "dotenv-rails"
-  gem 'rspec-rails'
-  gem 'faker'
+  gem "rspec-rails"
+  gem "faker"
   gem "factory_bot_rails"
 end
-

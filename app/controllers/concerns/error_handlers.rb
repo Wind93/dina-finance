@@ -15,12 +15,11 @@ module ErrorHandlers
   class ExpiredSignature < StandardError; end
 
   included do
-
     # Validate errors from Grape params
     rescue_from Grape::Exceptions::ValidationErrors do |e|
       error!(
         {
-          message: e.full_messages.join(', '),
+          message: e.full_messages.join(", "),
           code: 422,
           data: nil
         },
@@ -110,6 +109,5 @@ module ErrorHandlers
     def handle_authentication_error(e)
       error!({ message: e.message, code: 401, data: nil }, 401)
     end
-
   end
 end

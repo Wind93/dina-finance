@@ -39,5 +39,3 @@ mailer_config = 'Configs::Mailer'
 end
 
 puts 'Configs created'
-
-

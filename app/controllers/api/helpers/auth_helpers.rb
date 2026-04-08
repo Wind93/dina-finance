@@ -8,9 +8,9 @@ module Api
       UUID_REGEX = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/
 
       def jwt_token
-        auth = headers['Authorization']
+        auth = headers["Authorization"]
         return nil if auth.blank?
-        auth.split(' ').last
+        auth.split(" ").last
       end
 
       def current_user
@@ -44,4 +44,3 @@ module Api
     end
   end
 end
-

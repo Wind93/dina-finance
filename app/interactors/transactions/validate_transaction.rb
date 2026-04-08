@@ -13,9 +13,9 @@ class Transactions::ValidateTransaction
   def external_currency_rate(currency)
     # Simulate fetching currency rate from an external service
     rates = {
-      'vnd' => 1.0,
-      'usd' => 23000.0,
-      'eur' => 27000.0
+      "vnd" => 1.0,
+      "usd" => 23000.0,
+      "eur" => 27000.0
     }
     rates[currency] || 1.0
   end

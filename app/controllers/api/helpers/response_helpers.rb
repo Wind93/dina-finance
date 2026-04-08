@@ -3,7 +3,6 @@
 module Api
   module Helpers
     module ResponseHelpers
-
       # Success pagination (already exists)
       def present_paginated(collection, entity:)
         paginated = Api::Entities::PaginatedEntity.represent(
@@ -19,7 +18,6 @@ module Api
                   message: "success",
                   data: paginated
                 }, with: Api::Entities::BaseEntity)
-
       end
 
       def present_success(data = {}, message: "success")
@@ -45,7 +43,6 @@ module Api
           status
         )
       end
-
     end
   end
 end

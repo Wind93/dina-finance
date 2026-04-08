@@ -1,4 +1,4 @@
-# frozen_string_literal: true
+  # frozen_string_literal: true
 
   module FetchPage
     extend ActiveSupport::Concern
@@ -63,13 +63,13 @@
       def format_sort_fields(sort_fields)
         fields_out_of_criteria = sort_fields.keys.map(&:to_s) - column_names
         sort_fields            = sort_fields.reject { |field, direction| fields_out_of_criteria.include?(field) }
-        sort_fields.map { |field, direction| [field, [:asc, :desc].include?(direction.to_sym) ? direction : :asc] }.to_h
+        sort_fields.map { |field, direction| [ field, [ :asc, :desc ].include?(direction.to_sym) ? direction : :asc ] }.to_h
       end
 
       private
 
       def remove_sql_comments(value)
-        value.remove('/*').remove('*/').remove('//')
+        value.remove("/*").remove("*/").remove("//")
       end
     end
   end

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class Sso::AuthenticationService < Sso::BaseService
-
   def get_hook_token
     response = sign_in(FINANCE_EMAIL, FINANCE_PASSWORD)
     response = JSON.parse(response.body)

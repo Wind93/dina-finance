@@ -17,7 +17,7 @@ class Config < ApplicationRecord
 
       return JSON.parse config.value if config.json?
 
-      return config.value.split(',') if config.array?
+      return config.value.split(",") if config.array?
 
       config.value.to_d
     end

@@ -21,6 +21,6 @@ class Transaction < ApplicationRecord
   validates :user_id, presence: true
 
   scope :search_by, ->(query) {
-    where('transaction_code ILIKE :q OR description ILIKE :q', q: "%#{query}%")
+    where("transaction_code ILIKE :q OR description ILIKE :q", q: "%#{query}%")
   }
 end

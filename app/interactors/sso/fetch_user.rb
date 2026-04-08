@@ -12,7 +12,7 @@ class Sso::FetchUser
       context.user.name = user_data[:name]
       context.user.save! if context.user.changed?
     else
-      context.fail!(error: 'Invalid SSO token or user not found')
+      context.fail!(error: "Invalid SSO token or user not found")
     end
   end
 end
