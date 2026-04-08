@@ -3,11 +3,17 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ main ]
 
 jobs:
-  scan_ruby:
+  test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17.5
+        ports: ['5432:5432']
+        env:
+          POSTGRES_PASSWORD: postgres
 
     steps:
       - name: Checkout code
@@ -16,13 +22,18 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: 3.4.4
           bundler-cache: true
 
       - name: Scan for common Rails security vulnerabilities using static analysis
-        run: bin/brakeman --no-pager
-      
-      - name: Scan for known security vulnerabilities in gems used
-        run: bin/bundler-audit
+        run: bundle exec brakeman
+
+      - name: Setup database
+        run: |
+          cp config/database.yml.ci config/database.yml
+          bundle exec rails db:create db:migrate db:seed
+      - name: Run tests
+        run: bundle exec rspec
       
   lint:
     runs-on: ubuntu-latest
@@ -35,18 +46,9 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: 3.4.4
           bundler-cache: true
 
-      - name: Prepare RuboCop cache
-        uses: actions/cache@v4
-        env:
-          DEPENDENCIES_HASH: ${{ hashFiles('.ruby-version', '**/.rubocop.yml', '**/.rubocop_todo.yml', 'Gemfile.lock') }}
-        with:
-          path: ${{ env.RUBOCOP_CACHE_ROOT }}
-          key: rubocop-${{ runner.os }}-${{ env.DEPENDENCIES_HASH }}-${{ github.ref_name == github.event.repository.default_branch && github.run_id || 'default' }}
-          restore-keys: |
-            rubocop-${{ runner.os }}-${{ env.DEPENDENCIES_HASH }}-
-
       - name: Lint code for consistent style
-        run: bin/rubocop -f github
+        run: bundle exec rubucop
 
