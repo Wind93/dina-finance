@@ -13,7 +13,13 @@ jobs:
         image: postgres:17.5
         ports: ['5432:5432']
         env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: dina-finance-test
           POSTGRES_PASSWORD: postgres
+
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/dina-finance-test
 
     steps:
       - name: Checkout code
@@ -29,9 +35,7 @@ jobs:
         run: bundle exec brakeman
 
       - name: Setup database
-        run: |
-          cp config/database.yml.ci config/database.yml
-          bundle exec rails db:create db:migrate db:seed
+        run: bundle exec rails db:create db:migrate db:seed
       - name: Run tests
         run: bundle exec rspec
       
