@@ -6,9 +6,11 @@ services:
     command: bash -c "bundle exec rails db:create db:migrate db:seed && bundle exec rspec"
     depends_on:
       - db
+      - redis
     environment:
       RAILS_ENV: test
       DATABASE_URL: postgres://postgres:postgres@db:5432/dina_finance_test
+      REDIS_URL: redis://redis:6379/0
 
   db:
     image: postgres:17.5
@@ -16,3 +18,6 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: dina_finance_test
+
+  redis:
+    image: redis:5.4.1
