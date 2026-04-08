@@ -89,6 +89,4 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  primary: &primary_production
-    <<: *default
-    database: <%= ENV.fetch("RAILS_DB_NAME", "dina_finance_production") %>
+  url: <%= ENV['DATABASE_URL'] %>
