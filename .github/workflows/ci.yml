@@ -35,7 +35,7 @@ jobs:
         run: bundle exec brakeman
 
       - name: Setup database
-        run: bundle exec rails db:create db:migrate db:seeds
+        run: bundle exec rails db:create db:migrate db:seed
       - name: Run tests
         run: bundle exec rspec
       
